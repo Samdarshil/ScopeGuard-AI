@@ -1,0 +1,13 @@
+[server]
+# Megabytes. The app applies a tighter limit to blueprint files.
+maxUploadSize = 1
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1F4E79"

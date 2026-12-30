@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopeguard"
+version = "0.1.0"
+description = "Checks client change requests against an approved project scope, with evidence and human review"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scopeguard = ["llm/prompts/*/*", "classification/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["error::pytest.PytestUnhandledThreadExceptionWarning"]
+markers = ["model: needs the embedding model (skipped when it is not available)"]

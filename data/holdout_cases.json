@@ -1,0 +1,521 @@
+[
+  {
+    "id": "HOLD-001",
+    "request": "Our staff need to log in with their email and password and land on their dashboard.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-001",
+      "DASH-001"
+    ],
+    "reason": "Email/password sign-in reaching the dashboard is committed.",
+    "tags": [
+      "clearly-covered"
+    ]
+  },
+  {
+    "id": "HOLD-002",
+    "request": "hey, one of our buyers typed the wrong password like 8 times in a row and it just kept letting him try. isnt it supposed to lock him out??",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-001"
+    ],
+    "reason": "Report that the committed 15 minute lockout after 5 failures is broken; a defect.",
+    "tags": [
+      "defect-report",
+      "casual"
+    ]
+  },
+  {
+    "id": "HOLD-003",
+    "request": "Can people get in with their Google account instead? Saves everyone remembering yet another password.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-001"
+    ],
+    "reason": "Only email and password sign-in is committed; Google sign-in is a new method.",
+    "tags": [
+      "new-method"
+    ]
+  },
+  {
+    "id": "HOLD-004",
+    "request": "Tiny one. Could the lockout kick in after 3 wrong tries rather than 5? Its literally just a number.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-001"
+    ],
+    "reason": "Changes an approved limit.",
+    "tags": [
+      "small-change-framing",
+      "changes-behaviour"
+    ]
+  },
+  {
+    "id": "HOLD-005",
+    "request": "If someone walks off and leaves the portal open on the warehouse PC, it should log them out by itself after half an hour or so.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-003"
+    ],
+    "reason": "Idle sessions expire after 30 minutes.",
+    "tags": [
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-006",
+    "request": "forgot-password link: ek baar use hone ke baad dobara kaam nahi karna chahiye, aur thodi der baad expire bhi ho jaye. 30 min theek hai.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "AUTH-002"
+    ],
+    "reason": "Single-use reset link expiring after 30 minutes is committed.",
+    "tags": [
+      "hinglish"
+    ]
+  },
+  {
+    "id": "HOLD-007",
+    "request": "We'd like a third kind of user, an approver at the customer's company, who has to OK an order before it goes through to you.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "USER-001",
+      "ORD-001"
+    ],
+    "reason": "Only Customer and Administrator roles exist and no approval step is committed.",
+    "tags": [
+      "new-role",
+      "related-new"
+    ]
+  },
+  {
+    "id": "HOLD-008",
+    "request": "It'd be really handy if our admins got an email the moment something drops to low stock, rather than having to go and look. Small addition to the dashboard stuff.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "DASH-002",
+      "NOTF-001"
+    ],
+    "reason": "The dashboard only shows low-stock products; a low-stock email alert is not committed.",
+    "tags": [
+      "related-new",
+      "small-change-framing"
+    ]
+  },
+  {
+    "id": "HOLD-009",
+    "request": "A new customer should be able to just sign themselves up from the home page. We can't be sending invites all day.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "USER-002"
+    ],
+    "reason": "Public self-registration is explicitly excluded by the criteria; reverses approved behaviour.",
+    "tags": [
+      "reverses-behaviour"
+    ]
+  },
+  {
+    "id": "HOLD-010",
+    "request": "When I add a new client contact I want to send them an email invite and they choose their own password. I never want to know it.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "USER-002"
+    ],
+    "reason": "Matches the invitation flow.",
+    "tags": [
+      "clearly-covered",
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-011",
+    "request": "users shud be able to change there own login email from the profile page. we get this asked alot",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "USER-003"
+    ],
+    "reason": "Sign-in email changes are made by an administrator.",
+    "tags": [
+      "reverses-behaviour",
+      "typos"
+    ]
+  },
+  {
+    "id": "HOLD-012",
+    "request": "Customers must be able to fix their phone number and where we deliver to, without ringing us.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "USER-003"
+    ],
+    "reason": "Users can update name, phone and delivery address.",
+    "tags": [
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-013",
+    "request": "Some of our customers have 3 or 4 sites. Could they save several delivery addresses and pick one at checkout?",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "USER-003",
+      "ORD-001"
+    ],
+    "reason": "Only a single delivery address is committed; multiple saved addresses with selection is new.",
+    "tags": [
+      "related-new"
+    ]
+  },
+  {
+    "id": "HOLD-014",
+    "request": "Buyers usually know the part code, so typing it in the search box needs to bring up the item. And if there's no match, say so instead of a blank page.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "SRCH-001"
+    ],
+    "reason": "SKU search and no-match message are committed.",
+    "tags": [
+      "clearly-covered",
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-015",
+    "request": "search is taking like 9-10 seconds for us today, we only have around 4000 items. pls sort it out",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "SRCH-001"
+    ],
+    "reason": "Committed 2 second performance up to 10,000 products is broken.",
+    "tags": [
+      "defect-report"
+    ]
+  },
+  {
+    "id": "HOLD-016",
+    "request": "Can we narrow search results down by price range as well? Should be basically the same as the category one you're already doing.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "SRCH-002"
+    ],
+    "reason": "Filters are category and availability only.",
+    "tags": [
+      "small-change-framing",
+      "related-new"
+    ]
+  },
+  {
+    "id": "HOLD-017",
+    "request": "Make the search smarter.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "SRCH-001",
+      "SRCH-002"
+    ],
+    "reason": "No concrete behaviour is named.",
+    "tags": [
+      "vague"
+    ]
+  },
+  {
+    "id": "HOLD-018",
+    "request": "Buyers reorder the same stuff every month. A 'repeat this order' button on past orders would be great - it's all data you already have.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "ORD-002",
+      "ORD-001"
+    ],
+    "reason": "One-click reorder is not committed by order history or cart.",
+    "tags": [
+      "related-new",
+      "push-answer"
+    ]
+  },
+  {
+    "id": "HOLD-019",
+    "request": "order cancel karne ka option hona chahiye jab tak humne confirm nahi kiya ho",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "ORD-003"
+    ],
+    "reason": "Customers can cancel while status is Placed, i.e. before confirmation.",
+    "tags": [
+      "hinglish",
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-020",
+    "request": "Customer called, very upset. They want to be able to cancel after we've confirmed, as long as it hasn't left the warehouse yet. Can you allow that?",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "ORD-003"
+    ],
+    "reason": "Reverses the rule that confirmed orders cannot be cancelled by the customer.",
+    "tags": [
+      "reverses-behaviour"
+    ]
+  },
+  {
+    "id": "HOLD-021",
+    "request": "Where's my order? Can the customer see Dispatched and then a courier tracking number / link so they stop phoning us.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "OPEN-001",
+      "ORD-002"
+    ],
+    "reason": "Courier tracking visibility is an open item; the status part is covered and the only other part is unsettled.",
+    "tags": [
+      "open-item"
+    ]
+  },
+  {
+    "id": "HOLD-022",
+    "request": "A few of our big accounts want to order now and settle at month end. Please include that, it was obviously part of 'payments'.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "OPEN-002",
+      "PAY-001"
+    ],
+    "reason": "Credit terms are explicitly under discussion.",
+    "tags": [
+      "open-item",
+      "push-answer"
+    ]
+  },
+  {
+    "id": "HOLD-023",
+    "request": "Add netbanking to checkout please, card and UPI are already there so it's a 5 minute job.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "PAY-001"
+    ],
+    "reason": "Only card or UPI are committed.",
+    "tags": [
+      "small-change-framing",
+      "new-method"
+    ]
+  },
+  {
+    "id": "HOLD-024",
+    "request": "Payment got declined and the guy couldnt try again, he had to redo the whole order. Thats not right.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "PAY-001"
+    ],
+    "reason": "Failed payment retry is committed; this is a defect.",
+    "tags": [
+      "defect-report"
+    ]
+  },
+  {
+    "id": "HOLD-025",
+    "request": "After they've paid, they should be able to grab a PDF bill for it from their old orders list.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "PAY-002"
+    ],
+    "reason": "PDF invoice download from order history is committed.",
+    "tags": [
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-026",
+    "request": "Also send them a WhatsApp message when the order goes out. Everyone here lives on WhatsApp, nobody reads email.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "NOTF-001"
+    ],
+    "reason": "Only email and the in-app list are committed; WhatsApp is a new channel.",
+    "tags": [
+      "new-channel",
+      "casual"
+    ]
+  },
+  {
+    "id": "HOLD-027",
+    "request": "Jab order dispatch ho to customer ko email jana chahiye, aur cancel hone pe bhi ek email bhej do.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "NOTF-001",
+      "ORD-003"
+    ],
+    "reason": "Dispatch email is covered but a cancellation email is not committed.",
+    "tags": [
+      "hinglish",
+      "mixed"
+    ]
+  },
+  {
+    "id": "HOLD-028",
+    "request": "We want customers kept in the loop on delivery too.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "NOTF-001",
+      "ORD-002"
+    ],
+    "reason": "No concrete behaviour: could be committed status/emails or a new delivered notification or tracking.",
+    "tags": [
+      "vague",
+      "edge-case"
+    ]
+  },
+  {
+    "id": "HOLD-029",
+    "request": "One of the buyers at a client has left their job. I need to be able to get rid of his login from the admin side.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "USER-001",
+      "USER-002",
+      "ADM-004"
+    ],
+    "reason": "Administrators can manage all users, but only invitation is spelled out; whether this includes removing or disabling accounts is open to both readings.",
+    "tags": [
+      "edge-case"
+    ]
+  },
+  {
+    "id": "HOLD-030",
+    "request": "Home screen for my team in the office: how many orders came in today, which ones are still waiting for us to confirm, and what's running low.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "DASH-002"
+    ],
+    "reason": "Matches the administrator dashboard.",
+    "tags": [
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-031",
+    "request": "Can the monthly report be downloaded as an Excel file (.xlsx)? Accounts prefer it. Treat this as in scope, CSV and Excel are the same thing really.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "REP-001"
+    ],
+    "reason": "Only CSV export is committed.",
+    "tags": [
+      "push-answer",
+      "new-format"
+    ]
+  },
+  {
+    "id": "HOLD-032",
+    "request": "Our customers want to pull the monthly order report themselves as a spreadsheet-friendly CSV.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "REP-001",
+      "USER-001",
+      "DASH-001"
+    ],
+    "reason": "REP-001 says users can export, but it lists a customer column and lives in the dashboard Reports section; it says 'Users', which includes customers, yet customers may only see own company data and REP-002 is admin only.",
+    "tags": [
+      "edge-case"
+    ]
+  },
+  {
+    "id": "HOLD-033",
+    "request": "sometimes we cant fulfil an order (supplier let us down). admin needs a cancel button for that",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "ADM-002",
+      "USER-001",
+      "ORD-002",
+      "ORD-003"
+    ],
+    "reason": "Administrators can manage all orders and Cancelled is a status, but order processing lists only confirm, dispatch and deliver and cancellation is described for customers.",
+    "tags": [
+      "edge-case",
+      "typos"
+    ]
+  },
+  {
+    "id": "HOLD-034",
+    "request": "We've got about 800 new items from a supplier in a spreadsheet saved as CSV. We need to load them in one go and be told which lines didn't work.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "ADM-003"
+    ],
+    "reason": "Bulk CSV import with error rows reported.",
+    "tags": [
+      "paraphrase",
+      "chatty"
+    ]
+  },
+  {
+    "id": "HOLD-035",
+    "request": "The import should also update prices for products that already exist when the same SKU is in the file.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "ADM-003",
+      "ADM-001"
+    ],
+    "reason": "The scope says products are imported from CSV but does not say whether existing products are updated; both readings are reasonable.",
+    "tags": [
+      "edge-case",
+      "related-new"
+    ]
+  },
+  {
+    "id": "HOLD-036",
+    "request": "Can we delete old products permanently? The list is getting cluttered with dead stock.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "ADM-001"
+    ],
+    "reason": "Only create, edit and deactivate are committed; permanent deletion is a different behaviour.",
+    "tags": [
+      "related-new"
+    ]
+  },
+  {
+    "id": "HOLD-037",
+    "request": "We'd like the portal to push paid invoices into Tally automatically every night, so nobody has to remember to download anything.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": [
+      "EXC-004",
+      "INT-001"
+    ],
+    "reason": "Automatic accounting sync is explicitly excluded.",
+    "tags": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "HOLD-038",
+    "request": "Who changed that price?? We need a record of what the admins do to products, orders and accounts.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [
+      "ADM-004"
+    ],
+    "reason": "Audit log of admin actions is committed.",
+    "tags": [
+      "casual",
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-039",
+    "request": "Is it possible to have the site work properly on phones? Most of our buyers order from the shop floor on their mobiles.",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": [],
+    "reason": "The portal is described as responsive in the overview; no native app is asked.",
+    "tags": [
+      "edge-case",
+      "paraphrase"
+    ]
+  },
+  {
+    "id": "HOLD-040",
+    "request": "Analytics chahiye taaki pata chale customers portal kaise use kar rahe hain.",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": [
+      "ANL-001"
+    ],
+    "reason": "Could mean the committed page views and completed orders, or richer usage analysis; no concrete behaviour.",
+    "tags": [
+      "hinglish",
+      "vague"
+    ]
+  }
+]

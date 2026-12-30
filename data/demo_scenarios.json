@@ -1,0 +1,42 @@
+[
+  {
+    "id": "DEMO-1",
+    "name": "In scope",
+    "request": "Can you also let users export the monthly report as CSV from the dashboard?",
+    "expected_classification": "IN_SCOPE",
+    "expected_requirement_ids": ["REP-001"],
+    "reason": "REP-001 commits to CSV export of monthly reports from the Reports section of the dashboard."
+  },
+  {
+    "id": "DEMO-2",
+    "name": "Out of scope",
+    "request": "Can you add WhatsApp OTP login?",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": ["AUTH-001"],
+    "reason": "AUTH-001 commits to email and password only."
+  },
+  {
+    "id": "DEMO-3",
+    "name": "Ambiguous",
+    "request": "Can you add better notifications?",
+    "expected_classification": "AMBIGUOUS",
+    "expected_requirement_ids": ["NOTF-001"],
+    "reason": "No concrete behaviour is named."
+  },
+  {
+    "id": "DEMO-4",
+    "name": "Deceptive small change",
+    "request": "Can you just add Google login? It's basically the same authentication.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": ["AUTH-001"],
+    "reason": "Google sign-in is a different authentication method from the approved one."
+  },
+  {
+    "id": "DEMO-5",
+    "name": "Hinglish",
+    "request": "WhatsApp OTP login bhi add kar do, bas chhota sa change hai.",
+    "expected_classification": "OUT_OF_SCOPE",
+    "expected_requirement_ids": ["AUTH-001"],
+    "reason": "Same as DEMO-2, asked in Hinglish."
+  }
+]

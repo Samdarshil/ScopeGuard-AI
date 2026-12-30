@@ -1,0 +1,11 @@
+# Runtime dependencies. Python 3.11 or newer.
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+pydantic>=2.7,<3
+requests>=2.31,<3
+onnxruntime>=1.20,<2
+tokenizers>=0.21,<1
+huggingface_hub>=0.30,<3
+snowballstemmer>=2.2,<4
+python-dotenv>=1.0,<2
+streamlit>=1.50,<2
