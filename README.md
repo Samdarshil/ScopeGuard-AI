@@ -115,7 +115,24 @@ python -m pytest
 
 ## Demo
 
-**Quick demo (no key).** Start the app, open **Analyze**, pick a demo scenario. See [docs/demo.md](docs/demo.md). The five scenarios pass, but they were designed with the system, so they show how it works, not how accurate it is.
+**Quick demo (no key).** Try ScopeGuard:
+https://scopeguard-ai-live.streamlit.app/
+
+The live demo runs the local decision pipeline and keeps the final decision with a human reviewer. No autonomous contractual decision is made.
+
+What to try
+
+Open Analyze.
+
+Enter a client change request.
+
+Review the matched requirements and evidence.
+
+Inspect the signals and recommendation.
+
+Confirm the result through the human-review workflow.
+
+The repository contains the complete implementation, tests, evaluation protocol, and technical documentation.
 
 **Full AI mode.** `cp .env.example .env`, then set `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY` (plus `LLM_BASE_URL` for `openai_compatible`). One model call per request. The request and retrieved requirements are sent to that provider.
 
