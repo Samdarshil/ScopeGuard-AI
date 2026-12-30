@@ -118,21 +118,16 @@ python -m pytest
 **Quick demo (no key).** Try ScopeGuard:
 https://scopeguard-ai-live.streamlit.app/
 
-The live demo runs the local decision pipeline and keeps the final decision with a human reviewer. No autonomous contractual decision is made.
+> The live demo runs the local decision pipeline and keeps the final decision with a human reviewer. No autonomous contractual decision is made.
 
 What to try
+1. Open Analyze.
+2. Enter a client change request.
+3. Review the matched requirements and evidence.
+4. Inspect the signals and recommendation.
+5. Confirm the result through the human-review workflow.
 
-Open Analyze.
-
-Enter a client change request.
-
-Review the matched requirements and evidence.
-
-Inspect the signals and recommendation.
-
-Confirm the result through the human-review workflow.
-
-The repository contains the complete implementation, tests, evaluation protocol, and technical documentation.
+> The repository contains the complete implementation, tests, evaluation protocol, and technical documentation.
 
 **Full AI mode.** `cp .env.example .env`, then set `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY` (plus `LLM_BASE_URL` for `openai_compatible`). One model call per request. The request and retrieved requirements are sent to that provider.
 
